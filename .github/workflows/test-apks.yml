@@ -14,15 +14,15 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Build test server APK
         working-directory: server
-        run: gradle assembleTestDebug --no-daemon
+        run: gradle assembleTestingDebug --no-daemon
       - name: Build test client APK
         working-directory: client
-        run: gradle assembleTestDebug --no-daemon
+        run: gradle assembleTestingDebug --no-daemon
       - name: Name test APKs
         run: |
           mkdir -p dist-apks
-          cp server/app/build/outputs/apk/test/debug/app-test-debug.apk dist-apks/MobOr-Server-Test.apk
-          cp client/app/build/outputs/apk/test/debug/app-test-debug.apk dist-apks/MobOr-Client-Test.apk
+          cp server/app/build/outputs/apk/testing/debug/app-testing-debug.apk dist-apks/MobOr-Server-Test.apk
+          cp client/app/build/outputs/apk/testing/debug/app-testing-debug.apk dist-apks/MobOr-Client-Test.apk
       - uses: actions/upload-artifact@v4
         with:
           name: MobOr-Test-APKs
