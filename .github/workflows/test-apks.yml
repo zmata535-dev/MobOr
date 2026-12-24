@@ -1,0 +1,31 @@
+name: Build MobOr Test APKs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1'}
+      - name: Build test server APK
+        working-directory: server
+        run: gradle assembleTestDebug --no-daemon
+      - name: Build test client APK
+        working-directory: client
+        run: gradle assembleTestDebug --no-daemon
+      - name: Name test APKs
+        run: |
+          mkdir -p dist-apks
+          cp server/app/build/outputs/apk/test/debug/app-test-debug.apk dist-apks/MobOr-Server-Test.apk
+          cp client/app/build/outputs/apk/test/debug/app-test-debug.apk dist-apks/MobOr-Client-Test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobOr-Test-APKs
+          path: dist-apks/*.apk
+          if-no-files-found: error
+          retention-days: 30
