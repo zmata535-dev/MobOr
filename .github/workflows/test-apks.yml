@@ -21,8 +21,8 @@ jobs:
       - name: Name test APKs
         run: |
           mkdir -p dist-apks
-          cp server/app/build/outputs/apk/testing/debug/app-testing-debug.apk dist-apks/MobOr-Server-Test.apk
-          cp client/app/build/outputs/apk/testing/debug/app-testing-debug.apk dist-apks/MobOr-Client-Test.apk
+          cp server/app/build/outputs/apk/qa/debug/app-qa-debug.apk dist-apks/MobOr-Server-Test.apk
+          cp client/app/build/outputs/apk/qa/debug/app-qa-debug.apk dist-apks/MobOr-Client-Test.apk
       - uses: actions/upload-artifact@v4
         with:
           name: MobOr-Test-APKs

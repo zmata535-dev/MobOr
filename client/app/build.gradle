@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' }
 android { namespace 'app.mobor.client'; compileSdk 35; defaultConfig { applicationId 'app.mobor.client'; minSdk 24; targetSdk 35; versionCode 1; versionName '1.0' }
  flavorDimensions += 'edition'
- productFlavors { testing { dimension 'edition'; applicationIdSuffix '.test'; versionNameSuffix '-test' } }
+ productFlavors { qa { dimension 'edition'; applicationIdSuffix '.test'; versionNameSuffix '-test' } }
 }
