@@ -14,10 +14,10 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Build test server APK
         working-directory: server
-        run: gradle assembleTestingDebug --no-daemon
+        run: gradle assembleQaDebug --no-daemon
       - name: Build test client APK
         working-directory: client
-        run: gradle assembleTestingDebug --no-daemon
+        run: gradle assembleQaDebug --no-daemon
       - name: Name test APKs
         run: |
           mkdir -p dist-apks
